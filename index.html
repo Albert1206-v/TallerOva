@@ -3,60 +3,220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hoja de Vida - Tu Nombre</title>
-  <link rel="stylesheet" href="style.css">
+  <title>CV - Tu Nombre</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #2c3e50;
+      color: white;
+      width: 30%;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 0.3rem;
+    }
+
+    .perfil {
+      text-align: center;
+    }
+
+    .perfil img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 3px solid white;
+    }
+
+    .rol {
+      font-style: italic;
+      color: #bdc3c7;
+    }
+
+    /* Contacto */
+    .contacto ul, .skills ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .contacto li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .contacto a {
+      color: #1abc9c;
+      text-decoration: none;
+    }
+
+    .contacto a:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills con barras */
+    .skills li {
+      margin-bottom: 1rem;
+    }
+
+    .skills span {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .barra {
+      background: #34495e;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 8px;
+    }
+
+    .nivel {
+      height: 100%;
+      background: #1abc9c;
+      width: 0;
+      animation: llenar 2s forwards;
+    }
+
+    .nivel.html { width: 90%; }
+    .nivel.js { width: 70%; }
+    .nivel.git { width: 80%; }
+    .nivel.soft { width: 95%; }
+
+    @keyframes llenar {
+      from { width: 0; }
+    }
+
+    /* Contenido principal */
+    .contenido {
+      flex: 1;
+      padding: 2rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    section h2 {
+      color: #2c3e50;
+      border-left: 5px solid #3498db;
+      padding-left: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .item {
+      margin-bottom: 1.5rem;
+    }
+
+    .item h3 {
+      font-size: 1.1rem;
+      color: #3498db;
+    }
+
+    .tiempo {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #7f8c8d;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <div class="perfil">
-      <img src="img/perfil.jpg" alt="Foto de perfil">
-      <h1>Tu Nombre</h1>
-      <p>Desarrollador Web | Estudiante de Informática</p>
-    </div>
-  </header>
-
-  <main>
-    <!-- Sección Sobre mí -->
-    <section class="sobre-mi">
-      <h2>Sobre mí</h2>
-      <p>
-        Soy estudiante de informática con pasión por el desarrollo web, 
-        el aprendizaje constante y la tecnología. Busco aplicar mis conocimientos 
-        en proyectos innovadores y trabajar en equipo para crear soluciones útiles.
-      </p>
-    </section>
-
-    <!-- Sección Habilidades -->
-    <section class="habilidades">
-      <h2>Habilidades</h2>
-      <ul>
-        <li>HTML5, CSS3, JavaScript</li>
-        <li>Git y GitHub</li>
-        <li>Trabajo en equipo</li>
-        <li>Resolución de problemas</li>
-      </ul>
-    </section>
-
-    <!-- Sección Educación -->
-    <section class="educacion">
-      <h2>Educación</h2>
-      <div class="item">
-        <h3>Licenciatura en Informática</h3>
-        <p>Universidad de Nariño | 2025 - Actualidad</p>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="perfil">
+        <img src="img/perfil.jpg" alt="Foto de perfil">
+        <h1>Tu Nombre</h1>
+        <p class="rol">Desarrollador Web</p>
       </div>
-    </section>
+      <div class="contacto">
+        <h2>Contacto</h2>
+        <ul>
+          <li>Email: lorenin99@gmail.com</li>
+          <li>Tel: +57 316 731 8587</li>
+          <li>GitHub: <a href="https://github.com/tuusuario" target="_blank">github.com/tuusuario</a></li>
+          <li>LinkedIn: <a href="#" target="_blank">linkedin.com/in/tuusuario</a></li>
+        </ul>
+      </div>
+      <div class="skills">
+        <h2>Habilidades</h2>
+        <ul>
+          <li><span>HTML & CSS</span><div class="barra"><div class="nivel html"></div></div></li>
+          <li><span>JavaScript</span><div class="barra"><div class="nivel js"></div></div></li>
+          <li><span>Git & GitHub</span><div class="barra"><div class="nivel git"></div></div></li>
+          <li><span>Trabajo en equipo</span><div class="barra"><div class="nivel soft"></div></div></li>
+        </ul>
+      </div>
+    </aside>
 
-    <!-- Sección Contacto -->
-    <section class="contacto">
-      <h2>Contacto</h2>
-      <p><strong>Email:</strong> lorenin99@gmail.com</p>
-      <p><strong>Teléfono:</strong> +57 316 731 8587</p>
-      <p><strong>GitHub:</strong> <a href="https://github.com/tuusuario" target="_blank">github.com/tuusuario</a></p>
-    </section>
-  </main>
+    <!-- Contenido principal -->
+    <main class="contenido">
+      <section>
+        <h2>Sobre mí</h2>
+        <p>
+          Soy un desarrollador en formación con interés en crear soluciones web innovadoras.
+          Me caracterizo por la responsabilidad, el aprendizaje continuo y la capacidad de
+          trabajar en equipo en entornos dinámicos.
+        </p>
+      </section>
 
-  <footer>
-    <p>© 2025 ALBERT - Todos los derechos reservados</p>
-  </footer>
+      <section>
+        <h2>Experiencia</h2>
+        <div class="item">
+          <h3>Prácticas en C#</h3>
+          <p class="tiempo">2024 - Presente</p>
+          <p>Aprendizaje basado en c# y form.</p>
+        </div>
+        <div class="item">
+          <h3>Estudiante :</h3>
+          <p>Licenciatura en informatica</p>
+          <p class="tiempo">2025</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Educación</h2>
+        <div class="item">
+          <h3>Licenciatura en Informática</h3>
+          <p class="tiempo">Universidad de Nariño | 2025 - Actualidad</p>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
