@@ -1,0 +1,148 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #2c3e50;
+  color: white;
+  width: 30%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebar h2 {
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 0.3rem;
+}
+
+.perfil {
+  text-align: center;
+}
+
+.perfil img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  border: 3px solid white;
+}
+
+.rol {
+  font-style: italic;
+  color: #bdc3c7;
+}
+
+/* Contacto */
+.contacto ul, .skills ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.contacto li {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.contacto a {
+  color: #1abc9c;
+  text-decoration: none;
+}
+
+.contacto a:hover {
+  text-decoration: underline;
+}
+
+/* Skills con barras */
+.skills li {
+  margin-bottom: 1rem;
+}
+
+.skills span {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.barra {
+  background: #34495e;
+  border-radius: 5px;
+  overflow: hidden;
+  height: 8px;
+}
+
+.nivel {
+  height: 100%;
+  background: #1abc9c;
+  width: 0;
+  animation: llenar 2s forwards;
+}
+
+.nivel.html { width: 90%; }
+.nivel.js { width: 70%; }
+.nivel.git { width: 80%; }
+.nivel.soft { width: 95%; }
+
+@keyframes llenar {
+  from { width: 0; }
+}
+
+/* Contenido principal */
+.contenido {
+  flex: 1;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+section h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.item {
+  margin-bottom: 1.5rem;
+}
+
+.item h3 {
+  font-size: 1.1rem;
+  color: #3498db;
+}
+
+.tiempo {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #7f8c8d;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    text-align: center;
+  }
+}
